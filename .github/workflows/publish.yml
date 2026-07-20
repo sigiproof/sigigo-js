@@ -1,9 +1,17 @@
 # Publish @sigigo/* from this public repo via npm Trusted Publishers (OIDC).
-# Register each package on npmjs → Trusted Publisher → GitHub Actions:
-#   Organization: sigiproof
-#   Repository:   sigigo-js
-#   Workflow:     publish.yml
-#   Environment:  npm-publish (optional)
+#
+# Happy path (after bootstrap):
+#   Register each package on npmjs → Trusted Publisher → GitHub Actions:
+#     Organization: sigiproof
+#     Repository:   sigigo-js
+#     Workflow:     publish.yml
+#     Environment:  npm-publish (optional — uncomment `environment:` below if used)
+#
+# Bootstrap (first-ever publish of a package name):
+#   npm requires the package to exist before Trusted Publisher can be attached.
+#   Set repo secret NPM_TOKEN (classic Automation token, write:packages) for the
+#   first tag only. npm CLI tries OIDC first, then falls back to NODE_AUTH_TOKEN.
+#   After Trusted Publishers are registered, delete NPM_TOKEN.
 name: publish
 
 on:
@@ -38,7 +46,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          # Trusted Publishers require Node ≥ 22.14 and npm ≥ 11.5.1
+          node-version: "22.14"
           registry-url: "https://registry.npmjs.org"
 
       - name: Upgrade npm (Trusted Publishers need ≥ 11.5.1)
@@ -53,6 +62,8 @@ jobs:
       - name: Publish Phase 1 packages
         env:
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          # Optional bootstrap / break-glass token. Prefer OIDC Trusted Publishers.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
           pkgs=(
@@ -65,11 +76,15 @@ jobs:
           )
           for dir in "${pkgs[@]}"; do
             name="$(node -p "require('./${dir}/package.json').name")"
-            echo "::group::${name}"
+            version="$(node -p "require('./${dir}/package.json').version")"
+            echo "::group::${name}@${version}"
             if [[ "${DRY_RUN}" == "true" ]]; then
               pnpm --dir "${dir}" pack
+            elif npm view "${name}@${version}" version >/dev/null 2>&1; then
+              echo "already on registry — skip"
             else
-              # Trusted publishing from a public repo attaches provenance automatically.
+              # Trusted publishing from a public repo attaches provenance automatically
+              # when OIDC is configured; NODE_AUTH_TOKEN covers first-publish bootstrap.
               npm publish "./${dir}" --access public
             fi
             echo "::endgroup::"
