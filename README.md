@@ -2,7 +2,7 @@
 
 Public TypeScript packages for [Sigigo](https://sigigo.com) — evidence infrastructure for the AI era.
 
-> Hoisted from private `sigilog@4b121f3`. Do not develop here; open PRs against `sigiproof/sigilog`, then re-hoist.
+> Hoisted from private `sigilog@6db6147`. Do not develop here; open PRs against `sigiproof/sigilog`, then re-hoist.
 
 ## Install (npm)
 
