@@ -1,0 +1,9 @@
+node_modules
+dist-pack
+*.tgz
+.DS_Store
+EvidencePack
+EvidencePacks
+.env
+.env.*
+coverage

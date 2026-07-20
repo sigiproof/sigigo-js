@@ -1,0 +1,46 @@
+{
+  "name": "@sigigo/integrations-openai",
+  "version": "0.1.0",
+  "description": "Sigigo L2 thin wrapper — automatic ai_act.* evidence capture for OpenAI / Azure OpenAI chat completions",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigiproof/sigigo-js.git",
+    "directory": "packages/integrations-openai"
+  },
+  "homepage": "https://sigigo.com",
+  "bugs": {
+    "url": "https://github.com/sigiproof/sigigo-js/issues"
+  },
+  "keywords": [
+    "sigigo",
+    "openai",
+    "azure-openai",
+    "ai-act",
+    "evidence",
+    "audit"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@sigigo/sdk": "^0.1.0",
+    "openai": ">=4.0.0"
+  }
+}

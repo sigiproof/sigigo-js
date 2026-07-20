@@ -1,0 +1,76 @@
+# Publish @sigigo/* from this public repo via npm Trusted Publishers (OIDC).
+# Register each package on npmjs → Trusted Publisher → GitHub Actions:
+#   Organization: sigiproof
+#   Repository:   sigigo-js
+#   Workflow:     publish.yml
+#   Environment:  npm-publish (optional)
+name: publish
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Pack only (no npm publish)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Optional: create GitHub Environment `npm-publish` (reviewers on tags) and
+    # register the same name on npm Trusted Publisher, then uncomment:
+    # environment: npm-publish
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Upgrade npm (Trusted Publishers need ≥ 11.5.1)
+        run: npm install -g npm@latest
+
+      - name: Enable pnpm
+        run: corepack enable && corepack prepare pnpm@10.33.3 --activate
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Publish Phase 1 packages
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+        run: |
+          set -euo pipefail
+          pkgs=(
+            packages/schemas
+            packages/sdk
+            packages/integrations-openai
+            packages/integrations-openrouter
+            packages/integrations-vercel-ai
+            packages/integrations-mastra
+          )
+          for dir in "${pkgs[@]}"; do
+            name="$(node -p "require('./${dir}/package.json').name")"
+            echo "::group::${name}"
+            if [[ "${DRY_RUN}" == "true" ]]; then
+              pnpm --dir "${dir}" pack
+            else
+              # Trusted publishing from a public repo attaches provenance automatically.
+              npm publish "./${dir}" --access public
+            fi
+            echo "::endgroup::"
+          done

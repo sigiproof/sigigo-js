@@ -1,0 +1,31 @@
+{
+  "name": "@sigigo/example-drop-in-evidence-quickstart",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Epic 7.30 — <15 min wrap → pack → offline verify quickstart",
+  "type": "module",
+  "scripts": {
+    "quickstart": "tsx src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@sigigo/integrations-openai": "workspace:*",
+    "@sigigo/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigiproof/sigigo-js.git",
+    "directory": "examples/drop-in-evidence-quickstart"
+  },
+  "homepage": "https://sigigo.com",
+  "bugs": {
+    "url": "https://github.com/sigiproof/sigigo-js/issues"
+  }
+}
