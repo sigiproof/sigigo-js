@@ -1,0 +1,38 @@
+{
+  "name": "@sigigo/example-integration-references",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mock-first reference implementations for each shipped Sigigo integration logger",
+  "type": "module",
+  "scripts": {
+    "quickstart": "tsx src/run-all.ts",
+    "quickstart:openai": "tsx src/openai/run.ts",
+    "quickstart:openrouter": "tsx src/openrouter/run.ts",
+    "quickstart:vercel-ai": "tsx src/vercel-ai/run.ts",
+    "quickstart:mastra": "tsx src/mastra/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@sigigo/integrations-mastra": "workspace:*",
+    "@sigigo/integrations-openai": "workspace:*",
+    "@sigigo/integrations-openrouter": "workspace:*",
+    "@sigigo/integrations-vercel-ai": "workspace:*",
+    "@sigigo/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigiproof/sigigo-js.git",
+    "directory": "examples/integration-references"
+  },
+  "homepage": "https://sigigo.com",
+  "bugs": {
+    "url": "https://github.com/sigiproof/sigigo-js/issues"
+  }
+}

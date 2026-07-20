@@ -1,0 +1,14 @@
+{
+  "name": "sigigo-js",
+  "private": true,
+  "description": "Public Sigigo TypeScript packages and examples (hoisted from sigilog)",
+  "packageManager": "pnpm@10.33.3",
+  "scripts": {
+    "quickstart:drop-in": "pnpm --filter @sigigo/example-drop-in-evidence-quickstart quickstart",
+    "quickstart:integrations": "pnpm --filter @sigigo/example-integration-references quickstart"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  }
+}

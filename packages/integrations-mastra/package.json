@@ -1,0 +1,53 @@
+{
+  "name": "@sigigo/integrations-mastra",
+  "version": "0.1.0",
+  "description": "Sigigo L3 Mastra Observability exporter — map agent/model/tool spans to ai_act.* evidence",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigiproof/sigigo-js.git",
+    "directory": "packages/integrations-mastra"
+  },
+  "homepage": "https://sigigo.com",
+  "bugs": {
+    "url": "https://github.com/sigiproof/sigigo-js/issues"
+  },
+  "keywords": [
+    "sigigo",
+    "mastra",
+    "ai-act",
+    "evidence",
+    "observability",
+    "exporter"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@sigigo/sdk": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@mastra/core": {
+      "optional": true
+    },
+    "@mastra/observability": {
+      "optional": true
+    }
+  }
+}

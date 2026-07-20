@@ -1,0 +1,280 @@
+import { z } from "zod";
+export declare const tenantStatusSchema: z.ZodEnum<["active", "suspended", "deleted"]>;
+export declare const blockchainModeSchema: z.ZodEnum<["shared", "tenant_dedicated", "disabled"]>;
+export declare const tenantSchema: z.ZodObject<{
+    tenantId: z.ZodString;
+    name: z.ZodString;
+    status: z.ZodEnum<["active", "suspended", "deleted"]>;
+    retentionDays: z.ZodNumber;
+    legalHold: z.ZodBoolean;
+    kmsKeyId: z.ZodString;
+    blockchainMode: z.ZodEnum<["shared", "tenant_dedicated", "disabled"]>;
+    createdAt: z.ZodString;
+    updatedAt: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    status: "active" | "suspended" | "deleted";
+    tenantId: string;
+    updatedAt: string;
+    createdAt: string;
+    name: string;
+    retentionDays: number;
+    legalHold: boolean;
+    kmsKeyId: string;
+    blockchainMode: "disabled" | "shared" | "tenant_dedicated";
+}, {
+    status: "active" | "suspended" | "deleted";
+    tenantId: string;
+    updatedAt: string;
+    createdAt: string;
+    name: string;
+    retentionDays: number;
+    legalHold: boolean;
+    kmsKeyId: string;
+    blockchainMode: "disabled" | "shared" | "tenant_dedicated";
+}>;
+export type Tenant = z.infer<typeof tenantSchema>;
+export declare const apiKeyStatusSchema: z.ZodEnum<["active", "revoked"]>;
+export declare const apiKeySchema: z.ZodObject<{
+    apiKeyId: z.ZodString;
+    tenantId: z.ZodString;
+    hashedSecret: z.ZodString;
+    name: z.ZodString;
+    scopes: z.ZodArray<z.ZodString, "many">;
+    status: z.ZodEnum<["active", "revoked"]>;
+    createdAt: z.ZodString;
+    revokedAt: z.ZodOptional<z.ZodString>;
+}, "strip", z.ZodTypeAny, {
+    status: "active" | "revoked";
+    tenantId: string;
+    createdAt: string;
+    name: string;
+    apiKeyId: string;
+    hashedSecret: string;
+    scopes: string[];
+    revokedAt?: string | undefined;
+}, {
+    status: "active" | "revoked";
+    tenantId: string;
+    createdAt: string;
+    name: string;
+    apiKeyId: string;
+    hashedSecret: string;
+    scopes: string[];
+    revokedAt?: string | undefined;
+}>;
+export type ApiKey = z.infer<typeof apiKeySchema>;
+export { actorTypeSchema, submitEventActorSchema, submitEventResourceSchema, submitEventRequestSchema, type SubmitEventRequest, } from "./submit-event.js";
+export declare const eventStatusSchema: z.ZodEnum<["received", "hashed", "batched", "anchored", "failed"]>;
+export declare const complianceEventSchema: z.ZodObject<{
+    tenantId: z.ZodString;
+    eventId: z.ZodString;
+    eventType: z.ZodString;
+    actorId: z.ZodOptional<z.ZodString>;
+    actorType: z.ZodOptional<z.ZodEnum<["user", "system", "admin", "service"]>>;
+    resourceId: z.ZodOptional<z.ZodString>;
+    resourceType: z.ZodOptional<z.ZodString>;
+    action: z.ZodString;
+    eventTimestamp: z.ZodString;
+    receivedAt: z.ZodString;
+    canonicalPayloadS3Key: z.ZodString;
+    rawPayloadS3Key: z.ZodString;
+    eventHash: z.ZodString;
+    hashAlgorithm: z.ZodLiteral<"SHA-256">;
+    eventSignature: z.ZodOptional<z.ZodString>;
+    eventSignatureKeyId: z.ZodOptional<z.ZodString>;
+    batchId: z.ZodOptional<z.ZodString>;
+    merkleProofS3Key: z.ZodOptional<z.ZodString>;
+    status: z.ZodEnum<["received", "hashed", "batched", "anchored", "failed"]>;
+    retentionUntil: z.ZodString;
+    legalHold: z.ZodBoolean;
+    createdAt: z.ZodString;
+    updatedAt: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    status: "received" | "failed" | "hashed" | "batched" | "anchored";
+    action: string;
+    tenantId: string;
+    updatedAt: string;
+    createdAt: string;
+    eventId: string;
+    legalHold: boolean;
+    eventType: string;
+    eventTimestamp: string;
+    receivedAt: string;
+    canonicalPayloadS3Key: string;
+    rawPayloadS3Key: string;
+    eventHash: string;
+    hashAlgorithm: "SHA-256";
+    retentionUntil: string;
+    batchId?: string | undefined;
+    actorId?: string | undefined;
+    actorType?: "user" | "system" | "admin" | "service" | undefined;
+    resourceId?: string | undefined;
+    resourceType?: string | undefined;
+    eventSignature?: string | undefined;
+    eventSignatureKeyId?: string | undefined;
+    merkleProofS3Key?: string | undefined;
+}, {
+    status: "received" | "failed" | "hashed" | "batched" | "anchored";
+    action: string;
+    tenantId: string;
+    updatedAt: string;
+    createdAt: string;
+    eventId: string;
+    legalHold: boolean;
+    eventType: string;
+    eventTimestamp: string;
+    receivedAt: string;
+    canonicalPayloadS3Key: string;
+    rawPayloadS3Key: string;
+    eventHash: string;
+    hashAlgorithm: "SHA-256";
+    retentionUntil: string;
+    batchId?: string | undefined;
+    actorId?: string | undefined;
+    actorType?: "user" | "system" | "admin" | "service" | undefined;
+    resourceId?: string | undefined;
+    resourceType?: string | undefined;
+    eventSignature?: string | undefined;
+    eventSignatureKeyId?: string | undefined;
+    merkleProofS3Key?: string | undefined;
+}>;
+export type ComplianceEvent = z.infer<typeof complianceEventSchema>;
+export declare const submitEventResponseSchema: z.ZodObject<{
+    event_id: z.ZodString;
+    status: z.ZodLiteral<"received">;
+    received_at: z.ZodString;
+    receipt: z.ZodObject<{
+        canonical_hash_pending: z.ZodLiteral<true>;
+    }, "strip", z.ZodTypeAny, {
+        canonical_hash_pending: true;
+    }, {
+        canonical_hash_pending: true;
+    }>;
+}, "strip", z.ZodTypeAny, {
+    status: "received";
+    event_id: string;
+    received_at: string;
+    receipt: {
+        canonical_hash_pending: true;
+    };
+}, {
+    status: "received";
+    event_id: string;
+    received_at: string;
+    receipt: {
+        canonical_hash_pending: true;
+    };
+}>;
+export type SubmitEventResponse = z.infer<typeof submitEventResponseSchema>;
+export declare const getEventResponseSchema: z.ZodObject<{
+    event_id: z.ZodString;
+    status: z.ZodEnum<["received", "hashed", "batched", "anchored", "failed"]>;
+    event_hash: z.ZodOptional<z.ZodString>;
+    event_signature: z.ZodOptional<z.ZodString>;
+    event_signature_key_id: z.ZodOptional<z.ZodString>;
+    batch_id: z.ZodOptional<z.ZodString>;
+    blockchain_transaction_hash: z.ZodOptional<z.ZodString>;
+    received_at: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    status: "received" | "failed" | "hashed" | "batched" | "anchored";
+    event_id: string;
+    received_at: string;
+    batch_id?: string | undefined;
+    event_hash?: string | undefined;
+    event_signature?: string | undefined;
+    event_signature_key_id?: string | undefined;
+    blockchain_transaction_hash?: string | undefined;
+}, {
+    status: "received" | "failed" | "hashed" | "batched" | "anchored";
+    event_id: string;
+    received_at: string;
+    batch_id?: string | undefined;
+    event_hash?: string | undefined;
+    event_signature?: string | undefined;
+    event_signature_key_id?: string | undefined;
+    blockchain_transaction_hash?: string | undefined;
+}>;
+export type GetEventResponse = z.infer<typeof getEventResponseSchema>;
+export declare const hashAlgorithmSchema: z.ZodLiteral<"SHA-256">;
+export declare const batchBlockchainStatusSchema: z.ZodEnum<["pending", "submitted", "confirmed", "failed", "disabled"]>;
+export declare const batchSchema: z.ZodObject<{
+    batchId: z.ZodString;
+    tenantId: z.ZodString;
+    batchWindowStart: z.ZodString;
+    batchWindowEnd: z.ZodString;
+    eventCount: z.ZodNumber;
+    merkleRoot: z.ZodString;
+    merkleTreeS3Key: z.ZodString;
+    batchSignature: z.ZodString;
+    batchSignatureKeyId: z.ZodString;
+    blockchainStatus: z.ZodEnum<["pending", "submitted", "confirmed", "failed", "disabled"]>;
+    blockchainChain: z.ZodOptional<z.ZodString>;
+    blockchainContractAddress: z.ZodOptional<z.ZodString>;
+    blockchainTransactionHash: z.ZodOptional<z.ZodString>;
+    blockchainBlockNumber: z.ZodOptional<z.ZodNumber>;
+    blockchainSubmittedAt: z.ZodOptional<z.ZodString>;
+    blockchainConfirmedAt: z.ZodOptional<z.ZodString>;
+    confirmationCount: z.ZodOptional<z.ZodNumber>;
+    createdAt: z.ZodString;
+    updatedAt: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    tenantId: string;
+    updatedAt: string;
+    batchId: string;
+    eventCount: number;
+    createdAt: string;
+    batchWindowStart: string;
+    batchWindowEnd: string;
+    merkleRoot: string;
+    merkleTreeS3Key: string;
+    batchSignature: string;
+    batchSignatureKeyId: string;
+    blockchainStatus: "disabled" | "failed" | "confirmed" | "pending" | "submitted";
+    blockchainChain?: string | undefined;
+    blockchainContractAddress?: string | undefined;
+    blockchainTransactionHash?: string | undefined;
+    blockchainBlockNumber?: number | undefined;
+    blockchainSubmittedAt?: string | undefined;
+    blockchainConfirmedAt?: string | undefined;
+    confirmationCount?: number | undefined;
+}, {
+    tenantId: string;
+    updatedAt: string;
+    batchId: string;
+    eventCount: number;
+    createdAt: string;
+    batchWindowStart: string;
+    batchWindowEnd: string;
+    merkleRoot: string;
+    merkleTreeS3Key: string;
+    batchSignature: string;
+    batchSignatureKeyId: string;
+    blockchainStatus: "disabled" | "failed" | "confirmed" | "pending" | "submitted";
+    blockchainChain?: string | undefined;
+    blockchainContractAddress?: string | undefined;
+    blockchainTransactionHash?: string | undefined;
+    blockchainBlockNumber?: number | undefined;
+    blockchainSubmittedAt?: string | undefined;
+    blockchainConfirmedAt?: string | undefined;
+    confirmationCount?: number | undefined;
+}>;
+export type Batch = z.infer<typeof batchSchema>;
+export declare const merkleProofStepSchema: z.ZodObject<{
+    position: z.ZodEnum<["left", "right"]>;
+    hash: z.ZodString;
+}, "strip", z.ZodTypeAny, {
+    position: "left" | "right";
+    hash: string;
+}, {
+    position: "left" | "right";
+    hash: string;
+}>;
+export type MerkleProofStep = z.infer<typeof merkleProofStepSchema>;
+export declare const roleSchema: z.ZodEnum<["owner", "admin", "developer", "auditor", "readonly"]>;
+export type Role = z.infer<typeof roleSchema>;
+export * from "./jobs.js";
+export * from "./ai-act.js";
+export * from "./export.js";
+export * from "./verify.js";
+export * from "./capture-health.js";
+//# sourceMappingURL=index.d.ts.map

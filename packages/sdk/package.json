@@ -1,0 +1,45 @@
+{
+  "name": "@sigigo/sdk",
+  "version": "0.1.0",
+  "description": "Official Sigigo SDK — cryptographically verifiable audit evidence for applications, AI agents, and workflows",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sigiproof/sigigo-js.git",
+    "directory": "packages/sdk"
+  },
+  "homepage": "https://sigigo.com",
+  "bugs": {
+    "url": "https://github.com/sigiproof/sigigo-js/issues"
+  },
+  "keywords": [
+    "sigigo",
+    "audit",
+    "evidence",
+    "compliance",
+    "cryptography",
+    "ai-governance"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@sigigo/schemas": "^0.1.0"
+  }
+}
