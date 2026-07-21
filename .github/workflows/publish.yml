@@ -46,13 +46,13 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          # npm@12+ (current latest) requires Node ^22.22.2 || ^24.15 || >=26
-          # Trusted Publishers need npm ≥ 11.5.1
+          # Trusted Publishers need npm ≥ 11.5.1. Pin npm@11 (not @latest/npm@12)
+          # to avoid engine + self-upgrade breakage on Actions runners.
           node-version: "22.22.2"
           registry-url: "https://registry.npmjs.org"
 
-      - name: Upgrade npm (Trusted Publishers need ≥ 11.5.1)
-        run: npm install -g npm@latest
+      - name: Install npm 11 for Trusted Publishers
+        run: npm install -g npm@11.6.2
 
       - name: Enable pnpm
         run: corepack enable && corepack prepare pnpm@10.33.3 --activate
