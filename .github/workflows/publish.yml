@@ -46,8 +46,9 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          # Trusted Publishers require Node ≥ 22.14 and npm ≥ 11.5.1
-          node-version: "22.14"
+          # npm@12+ (current latest) requires Node ^22.22.2 || ^24.15 || >=26
+          # Trusted Publishers need npm ≥ 11.5.1
+          node-version: "22.22.2"
           registry-url: "https://registry.npmjs.org"
 
       - name: Upgrade npm (Trusted Publishers need ≥ 11.5.1)
